@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 const contactInfo = [
   { icon: 'call', label: 'الهاتف', value: '+20 100 251 0710', dir: 'ltr', href: 'tel:+201002510710' },
-  { icon: 'mail', label: 'البريد', value: 'info@alraghirealestate.com', dir: 'ltr', href: 'mailto:info@alraghirealestate.com' },
+  { icon: 'mail', label: 'البريد', value: 'info@alrajhi-developments.com', dir: 'ltr', href: 'mailto:info@alrajhi-developments.com' },
   { icon: 'location_on', label: 'الموقع', value: 'الشروق، القاهرة', href: 'https://www.google.com/maps?client=safari&rls=en&oe=UTF-8&um=1&ie=UTF-8&fb=1&gl=eg&sa=X&geocode=KWG1yJcuHVgUMTl93kvyNEiQ&daddr=El+Shorouk,+Cairo+Governorate+4932513' },
 ];
 
@@ -11,13 +11,20 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    purpose: 'شراء عقار',
     message: '',
   });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
+    const whatsappNumber = '201002510710';
+    const message = `🧭 رسالة من موقع الراجحي للمشروعات العمرانية
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 الاسم: ${formData.name}
+📞 رقم الهاتف: ${formData.phone}
+💬 الرسالة: ${formData.message}`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
@@ -112,19 +119,6 @@ export default function Contact() {
             </div>
           </div>
           <div>
-            <label className="block text-text-muted text-sm mb-2 font-medium">غرض التواصل</label>
-            <select
-              className="w-full bg-white border border-border rounded-xl px-5 py-4 text-text focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none transition-all"
-              value={formData.purpose}
-              onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
-            >
-              <option>شراء عقار</option>
-              <option>استشارة استثمارية</option>
-              <option>بيع عقار</option>
-              <option>استفسار آخر</option>
-            </select>
-          </div>
-          <div>
             <label className="block text-text-muted text-sm mb-2 font-medium">الرسالة</label>
             <textarea
               className="w-full bg-white border border-border rounded-xl px-5 py-4 text-text focus:border-primary focus:ring-2 focus:ring-primary/10 focus:outline-none transition-all h-32 resize-none"
@@ -141,6 +135,26 @@ export default function Contact() {
             <span className="material-symbols-outlined">send</span>
           </button>
         </motion.form>
+
+        <div className="mt-16">
+          <div className="text-center mb-8">
+            <span className="inline-block px-5 py-2 bg-primary/5 text-primary text-sm font-semibold tracking-wider rounded-full">
+              موقعنا
+            </span>
+          </div>
+          <div className="rounded-2xl overflow-hidden shadow-xl h-[400px] md:h-[500px] w-full">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.560324146079!2d31.6306109764432!3d30.1639840748636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14581d2e97c8b561%3A0x904834f24bde7d39!2z2KfZhNix2KfYrNit2Yog2YTZhNmF2LTYsdmI2LnYp9iqINin2YTYudmF2LHYp9mG2YrYqQ!5e0!3m2!1sen!2seg!4v1778091819308!5m2!1sen!2seg"
+              width="100%"
+              height="100%"
+              style={{ border: 0, display: 'block' }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="موقع شركة الراجحي على الخريطة"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

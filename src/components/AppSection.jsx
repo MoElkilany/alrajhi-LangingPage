@@ -25,16 +25,16 @@ export default function AppSection() {
             viewport={{ once: true }}
           >
             <span className="inline-block px-4 py-1.5 bg-accent/10 text-accent text-sm font-semibold tracking-wider rounded-full mb-6">
-              تطبيق الهاتف
+              مشاريعنا
             </span>
             <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-              حمل تطبيق الراجحي الآن
+              جميع <span className="text-gradient">المشاريع والعروض</span> في تطبيق واحد
             </h2>
             <p className="text-xl text-text-muted mb-4 leading-relaxed">
-              استمتع بتجربة سهلة وسريعة لإدارة واستكشاف العقارات
+              تابع جميع مشاريعنا العقارية و التجارية واستكشف أحدث العروض والفرص الاستثمارية من خلال تطبيق الهاتف
             </p>
             <p className="text-lg text-text-muted mb-8 leading-relaxed">
-              حمل التطبيق الآن واستكشف أفضل الفرص العقارية المتاحة، تابع مشاريعك العقارية، تواصل معنا بسهولة، والمزيد من المزايا في يدك.
+              حمل التطبيق الآن وتمتع بإمكانية استعراض المشاريع المتاحة، متابعة تقدم إنجاز عقارك، الحصول على عروض حصرية، والتواصل المباشر معنا بسهولة في أي وقت.
             </p>
             
             <div className="flex flex-wrap gap-4">

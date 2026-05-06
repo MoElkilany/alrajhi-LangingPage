@@ -121,7 +121,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-4 leading-none tracking-tight whitespace-nowrap"
+          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-4 leading-tight"
         >
           الراجحي للمشروعات العمرانية
         </motion.h1>
@@ -130,7 +130,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35, ease: [0.4, 0, 0.2, 1] }}
-          className="text-2xl md:text-3xl lg:text-4xl font-light text-accent mb-8"
+          className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-accent mb-8 px-4"
         >
           نبني مستقبلك على أرض الواقع
         </motion.p>
@@ -146,7 +146,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6, ease: [0.4, 0, 0.2, 1] }}
-          className="text-xl md:text-2xl text-white/50 max-w-2xl mx-auto mb-14 leading-relaxed"
+          className="text-base sm:text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-14 leading-relaxed px-4"
         >
           رائدون في التطوير العقاري المصري، نصمم مشاريع سكنية وتجارية تجمع بين الابتكار والجودة والإتقان
         </motion.p>

@@ -21,7 +21,7 @@ export default function About() {
               viewport={{ once: true }}
               className="inline-block px-4 py-1.5 bg-primary/5 text-primary text-sm font-semibold tracking-wider rounded-full mb-6"
             >
-              عن الرئيس التنفيذي
+              المدير التنفيذي
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}

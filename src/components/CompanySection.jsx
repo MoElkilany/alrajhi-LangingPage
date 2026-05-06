@@ -57,7 +57,7 @@ export default function CompanySection() {
           className="text-center mb-16"
         >
           <span className="inline-block px-5 py-2 bg-accent/10 text-accent text-sm font-semibold tracking-wider rounded-full mb-6">
-            شركتنا
+            قيمنا
           </span>
 
           <motion.h2

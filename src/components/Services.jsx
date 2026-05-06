@@ -124,7 +124,7 @@ export default function Services() {
             خدماتنا
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-            حلول عقارية متكاملة
+            نوفر لك أفضل <span className="text-gradient">الخدمات العقارية</span>
           </h2>
           <p className="text-xl text-text-muted max-w-3xl mx-auto leading-relaxed">
             نوفر لك مجموعة شاملة من الخدمات العقارية المصممة لتلبية جميع احتياجاتك تحت سقف واحد
