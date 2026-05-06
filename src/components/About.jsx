@@ -21,7 +21,7 @@ export default function About() {
               viewport={{ once: true }}
               className="inline-block px-4 py-1.5 bg-primary/5 text-primary text-sm font-semibold tracking-wider rounded-full mb-6"
             >
-              عن أحمد راجح
+              عن الرئيس التنفيذي
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -30,7 +30,7 @@ export default function About() {
               viewport={{ once: true }}
               className="text-4xl md:text-5xl font-bold text-primary mb-6"
             >
-              شريكك في <span className="text-gradient">الاستثمار العقاري</span>
+              شريكك في <span className="text-gradient">التطوير العقاري</span>
             </motion.h2>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -40,7 +40,7 @@ export default function About() {
               className="space-y-5 text-text-muted leading-relaxed"
             >
               <p>أحمد راجح هو المدير التنفيذي لشركة الراجحي للمشاريع العمرانية، يتمتع بخبرة تزيد عن 18 عاماً في سوق العقارات المصري.</p>
-              <p>حاصل على درجة <span className="font-bold text-primary">ماجستير إدارة الأعمال (MBA)</span> في الإدارة الاستراتيجية، يجمع بين الحدس الاستراتيجي والدقة الأكاديمية لضمان أفضل العوائد لعملائه.</p>
+              <p>حاصل على درجة <span className="font-bold text-primary">ماجستير إدارة الأعمال (MBA)</span> في الإدارة الاستراتيجية، يجمع بين الرؤية الاستراتيجية، والدقة الأكاديمية لضمان أفضل العوائد لعملائه.</p>
               <p>يلعب دوراً محورياً في تطوير وإدارة المشاريع العقارية والتجارية في منطقة الشروق ومصر.</p>
             </motion.div>
 

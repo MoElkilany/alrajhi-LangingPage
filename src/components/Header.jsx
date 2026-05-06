@@ -5,11 +5,11 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { href: '#about', label: 'عن أحمد راجح' },
-    { href: '#companies', label: 'عن شركات' },
-    { href: '#philosophy', label: 'الفلسفة' },
+    { href: '#about', label: 'عن الشركة' },
+    { href: '#companies', label: 'مشاريعنا' },
+    { href: '#philosophy', label: 'قيمنا' },
     { href: '#app', label: 'التطبيق' },
-    { href: '#contact', label: 'تواصل' },
+    { href: '#contact', label: 'تواصل معنا' },
   ];
 
   return (
@@ -17,8 +17,8 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div>
-            <div className="text-2xl font-bold text-primary">أحمد راجح</div>
-            <div className="text-xs text-text-muted">المدير التنفيذي</div>
+            <div className="text-xl font-bold text-primary">الراجحي</div>
+            <div className="text-xs text-text-muted">للمشروعات العمرانية</div>
           </div>
         </div>
 

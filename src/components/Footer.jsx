@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 
 const footerLinks = [
-  { href: '#about', label: 'عن راجح' },
-  { href: '#companies', label: 'الشركات' },
-  { href: '#philosophy', label: 'الفلسفة' },
+  { href: '#about', label: 'عن الشركة' },
+  { href: '#companies', label: 'مشاريعنا' },
+  { href: '#philosophy', label: 'قيمنا' },
   { href: '#app', label: 'التطبيق' },
-  { href: '#contact', label: 'تواصل' },
+  { href: '#contact', label: 'تواصل معنا' },
 ];
 
 const socialLinks = [
@@ -26,8 +26,8 @@ export default function Footer() {
         >
           <div className="flex items-center gap-3">
             <div>
-              <div className="text-2xl font-bold">أحمد راجح</div>
-              <div className="text-sm text-white/50">للاستثمار العقاري</div>
+              <div className="text-2xl font-bold">الراجحي</div>
+              <div className="text-sm text-white/50">للمشروعات العمرانية</div>
             </div>
           </div>
 
@@ -59,7 +59,7 @@ export default function Footer() {
         </motion.div>
 
         <div className="pt-8 border-t border-white/10 text-center">
-          <p className="text-white/40 text-sm">© 2024 راجح للاستثمار العقاري. جميع الحقوق محفوظة.</p>
+          <p className="text-white/40 text-sm">© 2024 الراجحي للمشروعات العمرانية. جميع الحقوق محفوظة.</p>
         </div>
       </div>
     </footer>
