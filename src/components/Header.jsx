@@ -98,7 +98,7 @@ export default function Header() {
               </svg>
             </a>
             <a
-              href="https://wa.me/yourlink"
+              href="https://wa.me/201002510710"
               className="group flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl btn-accent cursor-pointer"
               style={{ boxShadow: '0 4px 15px rgba(201,162,39,0.3)' }}
             >
@@ -197,7 +197,7 @@ export default function Header() {
                 </motion.a>
 
                 <motion.a
-                  href="https://wa.me/yourlink"
+                  href="https://wa.me/201002510710"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: (navLinks.length + 2) * 0.05 }}

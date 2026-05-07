@@ -43,7 +43,7 @@ export default function Footer() {
 
           <div className="flex gap-4">
             <a
-              href="https://wa.me/yourlink"
+              href="https://wa.me/201002510710"
               className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:border-accent hover:text-accent transition-colors"
             >
               <span className="material-symbols-outlined" style={{ fontSize: '18px' }}>
