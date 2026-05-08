@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 
 export default function About() {
+  const baseUrl = '/public/'+import.meta.env.BASE_URL;
   return (
     <section className="py-24 md:py-32 bg-white" id="about">
       <div className="max-w-7xl mx-auto px-6">
@@ -8,7 +9,11 @@ export default function About() {
           <div className="relative">
             <div className="absolute -inset-4 bg-gradient-to-br from-primary/10 to-accent/10 rounded-2xl"></div>
             <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-lg">
-              <img className="w-full h-full object-cover" src="/src/assets/aboutRajhiImage.jpeg" alt="أحمد راجح" />
+              <img
+                className="w-full h-full object-cover"
+                src={`${baseUrl}aboutRajhiImage.jpeg`}
+                alt="أحمد راجح"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/70 via-transparent to-transparent"></div>
             </div>
           </div>

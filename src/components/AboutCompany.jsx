@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 
+import heroPoster from '../assets/hero-building.jpg';
+
 const stats = [
   { value: '2009', label: 'عام التأسيس', suffix: '' },
   { value: '18+', label: 'سنة خبرة', suffix: '' },
@@ -31,6 +33,7 @@ const values = [
 ];
 
 export default function AboutCompany() {
+  const baseUrl = '/public/'+import.meta.env.BASE_URL;
   return (
     <section className="py-24 md:py-40 bg-gradient-to-br from-surface via-white to-surface-dark relative overflow-hidden" id="about-company">
       <div className="absolute inset-0">
@@ -98,9 +101,9 @@ export default function AboutCompany() {
                 className="w-full h-[400px] object-cover cursor-pointer"
                 controls
                 preload="auto"
-                poster="/src/assets/hero-building.jpg"
+                poster={'/public/'+heroPoster}
               >
-                <source src="/alrajhi-video.mp4" type="video/mp4" />
+                <source src={`${baseUrl}alrajhi-video.mp4`} type="video/mp4" />
               </video>
             </div>
 

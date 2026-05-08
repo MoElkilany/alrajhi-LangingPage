@@ -2,13 +2,13 @@ import { motion } from 'framer-motion';
 
 const companies = [
   {
-    logo: '/src/assets/Rajhilogo.jpg',
+    logo: 'Rajhilogo.jpg',
     title: 'شركة الراجحي للمشاريع العمرانية',
     description: 'تعمل في مجال التطوير العقاري والمششاريع العمرانية، تهتم ببناء وإدارة المشاريع السكنية والتجارية، ولديها خبرة في تنفيذ مشاريع عمرانية متكاملة.',
     delay: 0.1,
   },
   {
-    logo: '/src/assets/Barwa.jpg',
+    logo: 'Barwa.jpg',
     title: 'شركة بروة للمشاريع التجارية',
     description: 'تعمل في مجال المشروعات التجارية والاستثمارية، تركز على تطوير المولات والمباني التجارية، تهدف إلى تقديم حلول استثمارية وتجارية حديثة.',
     delay: 0.2,
@@ -16,6 +16,7 @@ const companies = [
 ];
 
 export default function Companies() {
+  const baseUrl = '/public/'+import.meta.env.BASE_URL;
   return (
     <section className="py-24 md:py-32 bg-surface-dark" id="companies">
       <div className="max-w-7xl mx-auto px-6">
@@ -61,7 +62,7 @@ export default function Companies() {
             >
               <div className="w-24 h-24 rounded-xl flex items-center justify-center mb-6 bg-surface-dark p-2">
                 <img 
-                  src={company.logo} 
+                  src={`${baseUrl}${company.logo}`} 
                   alt={company.title}
                   className="w-full h-full object-contain"
                 />

@@ -1,10 +1,12 @@
 import { useState, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 
+import heroPoster from '../assets/hero-building.jpg';
+
 const HERO_VIDEOS = [
-  { src: '/hero-video-1.mp4', poster: '/src/assets/hero-building.jpg' },
-  { src: '/hero-video-2.mp4', poster: '/src/assets/hero-building.jpg' },
-  { src: '/hero-video-3.mp4', poster: '/src/assets/hero-building.jpg' },
+  { src: 'hero-video-1.mp4', poster: heroPoster },
+  { src: 'hero-video-2.mp4', poster: heroPoster },
+  { src: 'hero-video-3.mp4', poster: heroPoster },
 ];
 
 const CROSSFADE_MS = 1200;
@@ -16,6 +18,7 @@ const STATS = [
 ];
 
 export default function Hero() {
+  const baseUrl = '/public/'+import.meta.env.BASE_URL;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [nextIndex, setNextIndex] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -52,7 +55,7 @@ export default function Hero() {
         onEnded={handleCurrentVideoEnded}
         poster={HERO_VIDEOS[currentIndex].poster}
       >
-        <source src={HERO_VIDEOS[currentIndex].src} type="video/mp4" />
+        <source src={`${baseUrl}${HERO_VIDEOS[currentIndex].src}`} type="video/mp4" />
       </video>
 
       {isTransitioning && (
@@ -68,7 +71,7 @@ export default function Hero() {
           onCanPlay={handleNextVideoCanPlay}
           poster={HERO_VIDEOS[nextIndex].poster}
         >
-          <source src={HERO_VIDEOS[nextIndex].src} type="video/mp4" />
+          <source src={`${baseUrl}${HERO_VIDEOS[nextIndex].src}`} type="video/mp4" />
         </video>
       )}
 

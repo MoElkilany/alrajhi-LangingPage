@@ -10,6 +10,7 @@ const footerLinks = [
 ];
 
 export default function Footer() {
+  const baseUrl = '/public/'+import.meta.env.BASE_URL;
   return (
     <footer className="py-16 bg-primary-dark text-white border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6">
@@ -22,7 +23,7 @@ export default function Footer() {
         >
           <div className="flex items-center gap-4">
             <img
-              src="/src/assets/logoSVG.svg"
+              src={`${baseUrl}logoSVG.svg`}
               alt="الراجحي للمشروعات العمرانية"
               className="h-26 w-auto brightness-0 invert"
             />

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && cp public/.htaccess dist/.htaccess",
+    "clean": "rm -rf dist",
+    "build:htaccess": "cp public/.htaccess dist/.htaccess",
+    "build": "npm run clean && vite build && npm run build:htaccess",
+    "deploy:laravel-public-dist": "npm run build && mkdir -p ../public/dist && cp -R dist/. ../public/dist/",
     "lint": "eslint .",
     "preview": "vite preview"
   },

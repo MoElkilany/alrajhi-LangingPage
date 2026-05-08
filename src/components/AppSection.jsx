@@ -75,7 +75,7 @@ export default function AppSection() {
             <div className="absolute -inset-6 bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl"></div>
             <div className="relative mx-auto max-w-sm">
               <img 
-                src={mockupApp} 
+                src={'/public/'+mockupApp} 
                 alt="تطبيق الراجحي" 
                 className="w-full h-auto rounded-2xl shadow-2xl"
               />

@@ -11,6 +11,7 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const baseUrl = '/public/'+import.meta.env.BASE_URL;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -43,7 +44,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-25 md:h-28">
           <a href="#" className="flex items-center cursor-pointer group">
             <img
-              src="/src/assets/logoSVG.svg"
+              src={`${baseUrl}logoSVG.svg`}
               alt="الراجحي للمشروعات العمرانية"
               className={`h-16 md:h-20 w-auto transition-all duration-300 group-hover:opacity-90 ${
                 scrolled ? '' : 'brightness-0 invert'
