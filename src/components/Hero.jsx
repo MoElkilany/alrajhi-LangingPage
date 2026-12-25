@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import PlateName from './PlateName'
 import { EASE, Icon, Photo, WIPE, WordsUp, resized, sources } from './ui'
-import { price, splitName } from '../lib/format'
+import { plotOf, price } from '../lib/format'
 import { useApi } from '../lib/api'
-import { whatsappLink } from '../lib/site'
 
 const SLIDE_MS = 6500
 
@@ -47,7 +47,7 @@ export default function Hero() {
 
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const imageY = useTransform(scrollYProgress, [0, 1], still ? ['0%', '0%'] : ['0%', '22%'])
+  const imageY = useTransform(scrollYProgress, [0, 1], still ? ['0%', '0%'] : ['0%', '16%'])
   const textY = useTransform(scrollYProgress, [0, 1], still ? [0, 0] : [0, -110])
   const textOpacity = useTransform(scrollYProgress, [0, 0.65], [1, still ? 1 : 0])
 
@@ -63,8 +63,8 @@ export default function Hero() {
   const show = (n) => n !== active && setIndex(index + ((n - active + slides.length) % slides.length))
 
   return (
-    <section ref={ref} className="relative flex h-svh max-h-[70rem] min-h-[42rem] flex-col overflow-hidden bg-primary-dark text-white">
-      <motion.div style={{ y: imageY }} className="absolute inset-x-0 top-0 isolate h-[60%] lg:h-full">
+    <section ref={ref} className="relative flex min-h-[44rem] flex-col overflow-hidden bg-primary-dark pt-18 text-white lg:h-svh lg:max-h-[70rem] lg:min-h-[42rem] lg:pt-20">
+      <motion.div style={{ y: imageY }} className="absolute inset-x-0 top-18 isolate h-[58%] lg:top-20 lg:h-[calc(100%-5rem)]">
         <AnimatePresence initial={false}>
           {slide && (
             <motion.div
@@ -76,64 +76,74 @@ export default function Hero() {
               transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
               className="absolute inset-0"
             >
-              <motion.div initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 8, ease: 'easeOut' }} className="size-full">
-                <Photo src={slide.image} alt={slide.name} eager className="size-full object-[50%_40%]" />
+              <motion.div initial={{ scale: 1.12 }} animate={{ scale: 1.01 }} transition={{ duration: 8, ease: 'easeOut' }} className="size-full origin-top">
+                <Photo src={slide.image} alt={slide.name} eager className="size-full object-[50%_12%]" />
               </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.div>
 
-      <div className="absolute inset-0 bg-linear-to-t from-primary-dark from-41% via-primary-dark/40 via-66% to-primary-dark/10 lg:bg-linear-to-l lg:from-primary-dark lg:from-15% lg:via-primary-dark/70 lg:via-48% lg:to-transparent" />
-      <div className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-primary-dark/90 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-72 bg-linear-to-t from-primary-dark to-transparent" />
+      {/* The building stays in daylight; only the ground under the words is darkened. */}
+      <div className="absolute inset-0 bg-linear-to-t from-primary-dark from-42% via-primary-dark/65 via-57% to-transparent to-76% lg:from-10% lg:via-primary-dark/75 lg:via-38% lg:to-72%" />
 
-      <motion.div style={{ y: textY, opacity: textOpacity }} className="shell relative z-10 flex flex-1 flex-col justify-end pt-28 pb-8 lg:justify-center lg:pt-32 lg:pb-0">
-        <motion.p {...rise(0.1)} className="flex items-center gap-4 font-bold text-accent-light">
-          <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.3, ease: EASE }} className="h-0.5 w-10 origin-right bg-accent" />
-          الراجحي للمشروعات العمرانية
-        </motion.p>
-        <h1 aria-label="نبني مستقبلك على أرض الواقع" className="mt-3 text-[clamp(2.9rem,7.2vw,6.25rem)] leading-[1.22] font-extrabold">
-          <WordsUp text="نبني مستقبلك" delay={0.25} />
-          <WordsUp text="على أرض الواقع" delay={0.45} className="text-accent-light" />
-        </h1>
-        <motion.p {...rise(0.75)} className="mt-5 max-w-xl text-lg leading-[1.85] text-white/85 md:text-xl md:leading-[1.85]">
-          رائدون في التطوير العقاري المصري، نصمم مشاريع سكنية وتجارية تجمع بين الابتكار والجودة والإتقان
-        </motion.p>
-        <motion.div {...rise(0.9)} className="mt-8 flex flex-wrap gap-3">
-          <Link to="/projects" className="btn btn-accent group min-h-14 flex-1 px-4 sm:flex-none sm:px-8">
-            اكتشف مشاريعنا<Icon name="arrow_back" className="transition-transform duration-300 group-hover:-translate-x-1" />
-          </Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-14 flex-1 bg-primary-dark/30 px-4 backdrop-blur-sm sm:flex-none sm:px-8"><Icon name="chat" />تواصل معنا</a>
-        </motion.div>
-      </motion.div>
-
-      <motion.div {...rise(1.1)} className="shell relative z-10 pb-6 lg:pb-9">
-        <div className="flex min-h-26 items-start gap-3 lg:gap-6">
-          {slides.map((item, n) => {
-            const current = n === active
-            return (
-              <div key={item.uuid} className={`relative transition-[flex-grow] duration-700 ease-(--ease-brand) ${current ? 'min-w-0 flex-[5] lg:flex-[1.5]' : 'flex-1'}`}>
-                <button type="button" onClick={() => show(n)} aria-label={`عرض ${item.name}`} aria-current={current} className="block w-full cursor-pointer py-4">
-                  <span className="block h-0.5 overflow-hidden bg-white/30">
-                    {current && <motion.span key={`${index}-${playing}`} initial={{ scaleX: playing ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: playing ? SLIDE_MS / 1000 : 0, ease: 'linear' }} className="block h-full origin-right bg-accent" />}
-                  </span>
-                </button>
-                <Link to={`/projects/${item.uuid}`} tabIndex={current ? 0 : -1} className={`group min-w-0 transition-opacity duration-500 ${current ? 'block' : 'hidden opacity-55 hover:opacity-100 lg:block'}`}>
-                  <span className="block truncate text-sm text-white/75">{splitName(item.name).place || 'مشروع تجاري'}</span>
-                  <span className="block truncate text-lg font-bold lg:text-xl"><span className="link-line pb-0.5">{splitName(item.name).title}</span></span>
-                  <span className="block truncate text-sm text-accent-light">{item.min_price > 0 ? `تبدأ من ${price(item.min_price)}` : item.status_name}</span>
-                </Link>
-              </div>
-            )
-          })}
-          {!still && slides.length > 1 && (
-            <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'تشغيل العرض' : 'إيقاف العرض'} className="flex size-11 shrink-0 cursor-pointer items-center justify-center self-center rounded-full border border-white/30 text-xl transition-colors hover:border-accent hover:text-accent">
-              <Icon name={paused ? 'play_arrow' : 'pause'} />
-            </button>
-          )}
+      <motion.div style={{ y: textY, opacity: textOpacity }} className="shell relative z-10 mt-auto grid grid-cols-1 items-end gap-x-16 gap-y-8 pt-64 pb-8 lg:grid-cols-[1fr_24rem] lg:pt-0 lg:pb-14">
+        <div>
+          <h1 className="text-[clamp(3rem,6.6vw,6.25rem)] leading-[1.18] font-bold">
+            <WordsUp text="نبني مستقبلك" delay={0.25} />
+            <WordsUp text="على أرض الواقع" delay={0.4} />
+          </h1>
+          <motion.p {...rise(0.75)} className="mt-4 max-w-xl text-lg leading-[1.85] text-white/85 lg:mt-6">
+            رائدون في التطوير العقاري المصري، نصمم مشاريع سكنية وتجارية تجمع بين الابتكار والجودة والإتقان
+          </motion.p>
+          <motion.div {...rise(0.9)} className="mt-7 flex gap-3 lg:mt-9">
+            <Link to="/projects" className="btn btn-accent group min-h-14 flex-1 px-4 sm:flex-none sm:px-9">
+              اكتشف مشاريعنا<Icon name="arrow_back" className="transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-x-1.5" />
+            </Link>
+            <Link to="/#contact" className="btn btn-outline min-h-14 flex-1 px-4 sm:flex-none sm:px-9">تواصل معنا</Link>
+          </motion.div>
         </div>
+
+        {slide && <Plate {...{ slide, active, index, playing, paused, setPaused, show, still }} total={slides.length} />}
       </motion.div>
     </section>
+  )
+}
+
+/** The project in the picture, on a white plate like the one fixed to the building itself. */
+function Plate({ slide, active, index, total, playing, paused, setPaused, show, still }) {
+  const { place } = plotOf(slide.name)
+  const control = 'flex size-12 cursor-pointer items-center justify-center text-2xl text-primary transition-colors hover:bg-surface-dark'
+
+  return (
+    <motion.div {...rise(1.05)} className="bg-white text-primary-dark [clip-path:polygon(1.75rem_0,100%_0,100%_100%,0_100%,0_1.75rem)]">
+      <div className="h-1 bg-surface-dark">
+        <motion.div key={`${index}-${playing}`} initial={{ scaleX: playing ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: playing ? SLIDE_MS / 1000 : 0, ease: 'linear' }} className="h-full origin-right bg-accent" />
+      </div>
+      <Link to={`/projects/${slide.uuid}`} className="group block px-6 pt-5 pb-5 lg:px-8 lg:pt-7">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div key={slide.uuid} initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18, transition: { duration: 0.25 } }} transition={{ duration: 0.6, ease: EASE }} className="flex min-h-28 items-end justify-between gap-4 lg:min-h-56 lg:flex-col lg:items-stretch">
+            <div>
+              <p className="text-lg font-bold text-primary lg:text-xl">{place || 'مشروع تجاري'}</p>
+              <PlateName name={slide.name} size="hero" />
+            </div>
+            <p className="shrink-0 text-text-muted lg:mt-5 lg:flex lg:items-baseline lg:justify-between lg:border-t lg:border-border lg:pt-4">
+              <span className="block text-sm lg:text-base">{slide.min_price > 0 ? 'تبدأ من' : 'الحالة'}</span>
+              <span className="block text-lg font-bold whitespace-nowrap text-primary-dark lg:text-xl">{slide.min_price > 0 ? price(slide.min_price) : slide.status_name}</span>
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </Link>
+      {total > 1 && (
+        <div className="flex items-center justify-between border-t border-border ps-6 lg:ps-8">
+          <p dir="ltr" className="text-text-muted tabular-nums">{active + 1} / {total}</p>
+          <div className="flex">
+            {!still && <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'تشغيل العرض' : 'إيقاف العرض'} className={control}><Icon name={paused ? 'play_arrow' : 'pause'} /></button>}
+            <button type="button" onClick={() => show((active - 1 + total) % total)} aria-label="المشروع السابق" className={control}><Icon name="arrow_forward" /></button>
+            <button type="button" onClick={() => show((active + 1) % total)} aria-label="المشروع التالي" className={control}><Icon name="arrow_back" /></button>
+          </div>
+        </div>
+      )}
+    </motion.div>
   )
 }

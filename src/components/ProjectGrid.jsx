@@ -8,8 +8,9 @@ const SPANS = { 2: ['lg:col-span-7', 'lg:col-span-5'], 3: ['lg:col-span-4', 'lg:
 
 export const GRID = 'grid grid-cols-1 gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-y-20'
 
-export default function ProjectGrid({ projects }) {
-  const rows = ROWS[projects.length] ?? []
+/** `even` keeps up to three projects in one row of equals. */
+export default function ProjectGrid({ projects, even = false }) {
+  const rows = even ? [projects.length] : ROWS[projects.length] ?? []
   return (
     <div className={GRID}>
       {rows.map((size, row) => {

@@ -6,7 +6,7 @@ export default function NotFound({ title = 'الصفحة غير موجودة', c
   usePageTitle(title)
   return (
     <>
-      <div className="h-20 bg-primary-dark lg:h-26" />
+      <div className="h-28 bg-primary-dark lg:h-36" />
       <div className="flex min-h-[70svh] items-center justify-center">
         <Message icon="location_off" title={title} action={<Link to="/projects" className="btn btn-primary">تصفح كل المشاريع</Link>}>{children}</Message>
       </div>

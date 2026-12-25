@@ -70,6 +70,19 @@ export function textBlocks(text = '') {
   return shortLinesAsList(blocks)
 }
 
+/** Each heading with what follows it, so a long description can be laid out as a sheet of topics. */
+export function textTopics(text) {
+  const topics = []
+  textBlocks(text).forEach((block) => {
+    if (block.type === 'heading') topics.push({ title: block.text, blocks: [] })
+    else {
+      if (!topics.length) topics.push({ blocks: [] })
+      topics.at(-1).blocks.push(block)
+    }
+  })
+  return topics.filter((topic) => topic.blocks.length)
+}
+
 /** Three or more short lines in a row ("3 حمام", "مطبخ", ...) were meant as a list. */
 function shortLinesAsList(blocks) {
   const isShort = (block) => block.type === 'text' && block.text.length <= 60

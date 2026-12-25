@@ -30,7 +30,7 @@ export default function Contact() {
       <div className="shell grid gap-14 lg:grid-cols-2 lg:gap-20">
         <div>
           <Reveal>
-            <h2 className="title text-primary">ابدأ <span className="text-accent-deep">رحلتك العقارية</span></h2>
+            <h2 className="title text-primary">ابدأ رحلتك العقارية</h2>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-text-muted">جاهز لمناقشة خطوتك التالية؟ اكتب لنا وسنرد عليك على واتساب.</p>
           </Reveal>
           <ul className="mt-8">

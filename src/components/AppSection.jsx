@@ -31,7 +31,7 @@ export default function AppSection() {
     <section ref={ref} id="app" className="overflow-hidden bg-primary text-white">
       <div className="shell grid items-center gap-x-16 gap-y-12 pt-20 lg:grid-cols-[1.4fr_1fr] lg:pt-0">
         <Reveal className="lg:py-28">
-          <h2 className="title">جميع <span className="text-accent-light">المشاريع والعروض</span> في تطبيق واحد</h2>
+          <h2 className="title">جميع المشاريع والعروض في تطبيق واحد</h2>
           <p className="mt-5 max-w-xl text-lg leading-[1.9] text-white/75">
             حمل التطبيق الآن وتمتع بإمكانية استعراض المشاريع المتاحة، متابعة تقدم إنجاز عقارك، الحصول على عروض حصرية، والتواصل المباشر معنا بسهولة في أي وقت.
           </p>

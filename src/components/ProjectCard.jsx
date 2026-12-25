@@ -1,24 +1,12 @@
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
+import PlateName from './PlateName'
 import { Cover, EASE, Icon, Offer, Parallax, Wipe } from './ui'
 import { plotOf, price, summaryPoints, units } from '../lib/format'
 
 const kind = (project) => (project.project_type === 'commercial' ? 'تجاري' : 'سكني')
 
-/** "قطعة" small, "135" large. A mall has a name instead of a number. */
-function Name({ name, size }) {
-  const { label, number, rest, title } = plotOf(name)
-  if (!number) return <span dir="auto" className={`block text-start leading-[1.15] font-light text-primary-dark ${size.name}`}>{title}</span>
-  return (
-    <span className="flex flex-wrap items-baseline gap-x-3">
-      <span className={`font-semibold text-primary ${size.label}`}>{label}</span>
-      <span className={`leading-[1.05] font-light text-primary-dark tabular-nums ${size.number}`}>{number}</span>
-      {rest && <span className={`font-semibold text-primary ${size.label}`}>{rest}</span>}
-    </span>
-  )
-}
-
-const Status = ({ project }) => (
+export const Status = ({ project }) => (
   <span className="flex shrink-0 items-center gap-2 text-sm font-semibold text-text-muted">
     <span className={`size-1.5 ${project.status === 1 ? 'bg-emerald-600' : 'bg-accent'}`} />{kind(project)}، {project.status_name}
   </span>
@@ -37,7 +25,7 @@ function Availability({ project }) {
 
 const Details = () => (
   <span className="flex shrink-0 items-center gap-2 font-bold text-primary">
-    التفاصيل<Icon name="arrow_back" className="text-accent-dark transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-x-2" />
+    اكتشف المشروع<Icon name="arrow_back" className="text-accent-dark transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-x-2" />
   </span>
 )
 
@@ -65,7 +53,7 @@ export function ProjectFeature({ project, flip = false, eager = false }) {
           <Status project={project} />
           <h3 className="mt-4">
             {place && <span className="mb-1 block text-2xl font-bold text-primary">{place}</span>}
-            <Name name={project.name} size={{ label: 'text-2xl', number: 'text-7xl xl:text-8xl', name: 'text-6xl xl:text-7xl' }} />
+            <PlateName name={project.name} size="lg" />
           </h3>
           <p className="mt-4 text-text-muted">{project.address}</p>
           {points.length > 0 && <p className="mt-4 line-clamp-3 leading-[1.85] text-text">{points.join('، ')}</p>}
@@ -97,7 +85,7 @@ export function ProjectCard({ project, index = 0, wide = false, className = '' }
         <div className="mt-5 flex items-baseline justify-between gap-4">
           <span className="text-lg font-bold text-primary">{place || 'مدينة الشروق'}</span><Status project={project} />
         </div>
-        <h3 className="mt-1"><Name name={project.name} size={{ label: 'text-lg', number: 'text-6xl', name: 'text-5xl' }} /></h3>
+        <h3 className="mt-1"><PlateName name={project.name} /></h3>
         <p className="mt-2 truncate text-[0.95rem] text-text-muted">{project.address}</p>
         <div className="mt-auto pt-5"><div className="flex min-h-17 items-end justify-between gap-4 border-t border-border pt-4"><Availability project={project} /><Details /></div></div>
       </Link>

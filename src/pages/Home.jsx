@@ -1,11 +1,13 @@
 import Hero from '../components/Hero'
-import Stats from '../components/Stats'
-import ProjectsSection from '../components/ProjectsSection'
+import Introduction from '../components/Introduction'
+import LatestProjects from '../components/LatestProjects'
+import Offers from '../components/Offers'
+import Malls from '../components/Malls'
 import Services from '../components/Services'
 import AboutCompany from '../components/AboutCompany'
-import AppSection from '../components/AppSection'
 import CompanySection from '../components/CompanySection'
 import About from '../components/About'
+import AppSection from '../components/AppSection'
 import Contact from '../components/Contact'
 import { usePageTitle } from '../lib/format'
 
@@ -14,8 +16,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Stats />
-      <ProjectsSection />
+      <Introduction />
+      <LatestProjects />
+      <Offers />
+      <Malls />
       <Services />
       <AboutCompany />
       <CompanySection />

@@ -12,7 +12,7 @@ export default function About() {
         </Wipe>
         <div>
           <Reveal>
-            <h2 className="title text-primary">شريكك في <span className="text-accent-deep">التطوير العقاري</span></h2>
+            <h2 className="title text-primary">شريكك في التطوير العقاري</h2>
             <p className="mt-3 text-lg font-bold text-accent-dark">أحمد راجح، المدير التنفيذي</p>
           </Reveal>
           <Reveal delay={0.08} className="mt-7 max-w-[65ch] space-y-4 text-lg leading-[1.9]">

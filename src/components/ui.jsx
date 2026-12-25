@@ -24,16 +24,20 @@ export function Wipe({ delay = 0, className = '', children }) {
   )
 }
 
-/** A heading whose words rise from behind a line, one after the other. */
-export function WordsUp({ text, delay = 0, className = '' }) {
+/** Words that rise from behind a line, one after the other: on arrival, or once scrolled to. */
+export function WordsUp({ text, delay = 0, inView = false, className = '' }) {
+  const start = inView ? { whileInView: 'shown', viewport: { once: true, margin: '-60px' } } : { animate: 'shown' }
   return (
-    <span aria-hidden="true" className={`flex flex-wrap gap-x-[0.24em] ${className}`}>
-      {text.split(' ').map((word, index) => (
-        <span key={index} className="-my-[0.3em] overflow-hidden py-[0.3em]">
-          <motion.span initial={{ y: '150%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: delay + index * 0.09, ease: EASE }} className="block">{word}</motion.span>
-        </span>
-      ))}
-    </span>
+    <motion.span initial="hidden" {...start} className="block">
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className={`flex flex-wrap gap-x-[0.24em] ${className}`}>
+        {text.split(' ').map((word, index) => (
+          <span key={index} className="-my-[0.3em] overflow-hidden py-[0.3em]">
+            <motion.span variants={{ hidden: { y: '150%' }, shown: { y: 0 } }} transition={{ duration: 1, delay: delay + index * 0.07, ease: EASE }} className="block">{word}</motion.span>
+          </span>
+        ))}
+      </span>
+    </motion.span>
   )
 }
 
@@ -88,18 +92,43 @@ export function Reveal({ as = 'div', delay = 0, y = 24, ...props }) {
 
 export function SectionHead({ title, children, action, dark = false }) {
   return (
-    <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-6 md:mb-14">
-      <div className="max-w-2xl">
-        <h2 className={`title ${dark ? 'text-white' : 'text-primary'}`}>{title}</h2>
-        {children && <p className={`mt-4 text-lg leading-relaxed text-pretty ${dark ? 'text-white/70' : 'text-text-muted'}`}>{children}</p>}
+    <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 md:mb-16">
+      <div className="max-w-3xl">
+        <h2 className={`title ${dark ? 'text-white' : 'text-primary-dark'}`}><WordsUp inView text={title} /></h2>
+        {children && <Reveal as="p" delay={0.15} className={`mt-5 max-w-2xl text-lg leading-[1.85] text-pretty ${dark ? 'text-white/75' : 'text-text-muted'}`}>{children}</Reveal>}
       </div>
       {action}
-    </Reveal>
+    </div>
+  )
+}
+
+/** A text link that leads somewhere bigger. */
+export function MoreLink({ to, children, dark = false }) {
+  return (
+    <Link to={to} className={`group inline-flex min-h-12 items-center gap-3 text-lg font-bold ${dark ? 'text-white' : 'text-primary'}`}>
+      <span className="link-line pb-1">{children}</span>
+      <Icon name="arrow_back" className={`transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-x-2 ${dark ? 'text-accent-light' : 'text-accent-dark'}`} />
+    </Link>
   )
 }
 
 /** Smaller copies come from /img/{width}/...; anything else is shown as it is. */
 export const resized = (url, width) => url.replace(/^.*\/storage\/uploads\/(projects\/images|units)\//, `/img/${width}/$1/`)
+
+/** Floor plans are drawn on white paper; photographs hardly ever are. */
+export function isFloorPlan(image) {
+  try {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 24, height: 24 })
+    const context = canvas.getContext('2d')
+    context.drawImage(image, 0, 0, 24, 24)
+    const { data } = context.getImageData(0, 0, 24, 24)
+    let white = 0
+    for (let i = 0; i < data.length; i += 4) if (Math.min(data[i], data[i + 1], data[i + 2]) > 225) white += 1
+    return white / 576 > 0.35
+  } catch {
+    return false // A picture from another site cannot be read; treat it as a photograph.
+  }
+}
 
 export const sources = (src) => (resized(src, 480) === src ? undefined : [480, 960, 1200, 1600].map((w) => `${resized(src, w)} ${w}w`).join(', '))
 
@@ -126,7 +155,7 @@ export function Photo({ src, alt, sizes = '100vw', eager = false, fit = 'object-
       draggable={false}
       onLoad={({ target }) => {
         setState({ src, loaded: true })
-        onShape?.(target.naturalWidth / target.naturalHeight)
+        onShape?.(target.naturalWidth / target.naturalHeight, target)
       }}
       onError={() => setState({ src, failed: true })}
       className={`${fit} transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
@@ -182,14 +211,14 @@ export function Counter({ value, suffix = '', plain = false }) {
   return <span dir="ltr" className="tabular-nums"><span ref={ref}>{show(value)}</span>{suffix}</span>
 }
 
-export function Breadcrumb({ items }) {
+export function Breadcrumb({ items, light = false }) {
   return (
     <nav aria-label="مسار الصفحة">
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/70">
+      <ol className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${light ? 'text-text-muted' : 'text-white/75'}`}>
         {items.map(({ label, to }, index) => (
           <li key={label} className="flex items-center gap-2">
-            {index > 0 && <Icon name="chevron_left" className="text-white/40" />}
-            {to ? <Link to={to} className="py-1 transition-colors hover:text-accent">{label}</Link> : <span aria-current="page" className="text-white">{label}</span>}
+            {index > 0 && <Icon name="chevron_left" className="opacity-60" />}
+            {to ? <Link to={to} className="py-1 transition-colors hover:text-accent">{label}</Link> : <span aria-current="page" className={light ? 'text-primary-dark' : 'text-white'}>{label}</span>}
           </li>
         ))}
       </ol>
