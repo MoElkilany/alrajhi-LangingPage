@@ -23,6 +23,25 @@ async function fetchApi(path) {
   return body
 }
 
+/** Sends a complaint or a suggestion to the dashboard. Fails with words the visitor can read. */
+export async function sendFeedback(form) {
+  let body
+  try {
+    const response = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...form, source: 'website' }),
+    })
+    body = await response.json()
+  } catch {
+    throw new Error('تعذّر الإرسال. تأكد من الاتصال بالإنترنت وحاول مرة أخرى.')
+  }
+  if (body.status !== 200) {
+    // Only the answer about a wrong field is written for visitors.
+    throw new Error(body.errors ? body.message : 'تعذّر الإرسال الآن. حاول مرة أخرى بعد قليل.')
+  }
+}
+
 /** Reads one API address. With `keep`, the previous answer stays on screen while the next one loads. */
 export function useApi(path, { keep = false } = {}) {
   const [state, setState] = useState({})
