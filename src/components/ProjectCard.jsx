@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import { Cover, EASE, Icon, Offer, Parallax, Wipe } from './ui'
-import { plotOf, price, summaryPoints, units } from '../lib/format'
+import { hasPrice, meterRange, plotOf, price, summaryPoints, units } from '../lib/format'
 
 const kind = (project) => (project.project_type === 'commercial' ? 'تجاري' : 'سكني')
 
@@ -27,10 +27,13 @@ const Status = ({ project }) => (
 function Availability({ project }) {
   const count = project.available_units_count
   if (!count) return <span className="text-text-muted">لا توجد وحدات متاحة حاليًا</span>
+  const range = !hasPrice(project.min_price) && meterRange(project.min_meter_price, project.max_meter_price)
+  const cost = hasPrice(project.min_price) ? price(project.min_price) : range
+  const intro = range ? '، سعر المتر' : cost ? '، تبدأ من' : ''
   return (
     <span>
-      <span className="block text-sm text-text-muted">{units(count)} {count === 2 ? 'متاحتان' : 'متاحة'}، تبدأ من</span>
-      <span className="block text-xl font-bold whitespace-nowrap text-primary">{price(project.min_price)}</span>
+      <span className="block text-sm text-text-muted">{units(count)} {count === 2 ? 'متاحتان' : 'متاحة'}{intro}</span>
+      {cost && <span className={`block font-bold text-primary ${range ? 'text-lg' : 'text-xl whitespace-nowrap'}`}>{cost}</span>}
     </span>
   )
 }

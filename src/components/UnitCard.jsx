@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import { EASE, Icon, Offer, Photo, UnitStatus } from './ui'
-import { area, isEmpty, keepDashes, price } from '../lib/format'
+import { area, hasPrice, isEmpty, keepDashes, price } from '../lib/format'
 
 export default function UnitCard({ unit, index = 0 }) {
   const [plan, setPlan] = useState(true)
@@ -35,7 +35,7 @@ export default function UnitCard({ unit, index = 0 }) {
             {facts.map((fact) => <li key={fact.label} className="flex items-center gap-1.5"><Icon name={fact.icon} className="text-accent-dark" /><span className="sr-only">{fact.label}</span>{fact.text}</li>)}
           </ul>
           <div className="mt-auto flex items-center justify-between gap-4 border-t border-border pt-4">
-            <p className={`text-2xl font-bold whitespace-nowrap ${sold ? 'text-text-muted' : 'text-primary'}`}>{price(unit.price)}</p>
+            <p className={`font-bold whitespace-nowrap ${sold ? 'text-text-muted' : 'text-primary'} ${hasPrice(unit.price) ? 'text-2xl' : 'text-lg'}`}>{hasPrice(unit.price) ? price(unit.price) : 'تفاصيل الوحدة'}</p>
             <Icon name="arrow_back" className="text-2xl text-accent-dark transition-transform duration-500 ease-(--ease-brand) group-hover:-translate-x-2" />
           </div>
         </div>

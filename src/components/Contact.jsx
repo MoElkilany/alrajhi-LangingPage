@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Icon, Reveal } from './ui'
-import { sendFeedback } from '../lib/api'
+import { sendRequest } from '../lib/api'
 import { EMAIL, PHONE, whatsappLink } from '../lib/site'
 
 const MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.560324146079!2d31.6306109764432!3d30.1639840748636!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14581d2e97c8b561%3A0x904834f24bde7d39!2z2KfZhNix2KfYrNit2Yog2YTZhNmF2LTYsdmI2LnYp9iqINin2YTYudmF2LHYp9mG2YrYqQ!5e0!3m2!1sen!2seg!4v1778091819308!5m2!1sen!2seg'
@@ -31,7 +31,7 @@ export default function Contact() {
     if (kind.send) {
       setResult({ sending: true })
       try {
-        await sendFeedback({ ...form, type })
+        await sendRequest({ ...form, type })
         setForm({ ...form, message: '' })
         setResult({ sent: kind.sent })
       } catch (error) {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { EASE, Icon, Photo, WIPE, WordsUp, resized, sources } from './ui'
-import { price, splitName } from '../lib/format'
+import { hasPrice, price, splitName } from '../lib/format'
 import { useApi } from '../lib/api'
 import { whatsappLink } from '../lib/site'
 
@@ -122,7 +122,7 @@ export default function Hero() {
                 <Link to={`/projects/${item.uuid}`} tabIndex={current ? 0 : -1} className={`group min-w-0 transition-opacity duration-500 ${current ? 'block' : 'hidden opacity-55 hover:opacity-100 lg:block'}`}>
                   <span className="block truncate text-sm text-white/75">{splitName(item.name).place || 'مشروع تجاري'}</span>
                   <span className="block truncate text-lg font-bold lg:text-xl"><span className="link-line pb-0.5">{splitName(item.name).title}</span></span>
-                  <span className="block truncate text-sm text-accent-light">{item.min_price > 0 ? `تبدأ من ${price(item.min_price)}` : item.status_name}</span>
+                  <span className="block truncate text-sm text-accent-light">{hasPrice(item.min_price) ? `تبدأ من ${price(item.min_price)}` : hasPrice(item.min_meter_price) ? `المتر من ${price(item.min_meter_price)}` : item.status_name}</span>
                 </Link>
               </div>
             )

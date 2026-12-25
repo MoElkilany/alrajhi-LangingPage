@@ -4,9 +4,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import NotFound from './NotFound'
 import Gallery from '../components/Gallery'
 import UnitCard from '../components/UnitCard'
+import { useRequest } from '../components/RequestDialog'
 import { Breadcrumb, Choices, EASE, Icon, LoadError, Message, Offer, Photo, Reveal, TextBlocks } from '../components/ui'
 import { useApi } from '../lib/api'
-import { area, isEmpty, price, soldLast, splitName, summaryPoints, textBlocks, units as countUnits, unitStatus, usePageTitle } from '../lib/format'
+import { area, hasPrice, isEmpty, meterRange, price, soldLast, splitName, summaryPoints, textBlocks, units as countUnits, unitStatus, usePageTitle } from '../lib/format'
 import { whatsappLink } from '../lib/site'
 
 const FIRST_UNITS = 9
@@ -40,6 +41,11 @@ function Details({ project }) {
     { label: 'الوحدات المتاحة', value: available.length ? `${available.length} من ${units.length}` : 'لا توجد حاليًا' },
   ].filter(Boolean)
 
+  const prices = available.map((unit) => unit.price).filter(hasPrice)
+  const range = meterRange(project.min_meter_price, project.max_meter_price)
+  const cost = prices.length ? { label: 'تبدأ الأسعار من', value: price(Math.min(...prices)) } : range && { label: 'سعر المتر', value: range }
+  const request = useRequest({ about: { project_uuid: project.uuid }, name: project.name, isPriceHidden: prices.length === 0 })
+
   const contact = whatsappLink(`السلام عليكم، أرغب في الاستفسار عن مشروع: ${project.name}\n${window.location.origin}/projects/${project.uuid}`, project.whatsapp)
 
   return (
@@ -69,10 +75,10 @@ function Details({ project }) {
       <div className="shell grid items-start gap-x-16 gap-y-12 py-14 md:py-20 lg:grid-cols-[1fr_22rem]">
         <aside className="lg:sticky lg:top-24 lg:order-2">
           <div className="bg-surface-dark p-6 md:p-7">
-            {available.length > 0 && (
+            {cost && (
               <p className="mb-5 border-b border-primary/15 pb-5">
-                <span className="block text-text-muted">تبدأ الأسعار من</span>
-                <span className="text-3xl font-black text-primary">{price(Math.min(...available.map((unit) => unit.price)))}</span>
+                <span className="block text-text-muted">{cost.label}</span>
+                <span className={`font-black text-primary ${prices.length ? 'text-3xl' : 'text-2xl'}`}>{cost.value}</span>
               </p>
             )}
             <dl className="space-y-3.5">
@@ -81,7 +87,8 @@ function Details({ project }) {
               ))}
             </dl>
             <div className="mt-7 space-y-3">
-              <a href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-accent min-h-14 w-full"><Icon name="chat" />استفسر على واتساب</a>
+              <button type="button" onClick={request.ask} disabled={request.sent} className="btn btn-accent min-h-14 w-full text-lg disabled:cursor-default"><Icon name={request.icon} />{request.label}</button>
+              <a href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-14 w-full text-primary"><Icon name="chat" />استفسر على واتساب</a>
               {project.brochure && <a href={project.brochure} target="_blank" rel="noopener noreferrer" className="btn btn-outline w-full text-primary"><Icon name="download" />تحميل البروشور</a>}
               {units.length > 0 && <a href="#units" className="btn w-full text-primary hover:bg-white"><Icon name="arrow_downward" />مشاهدة الوحدات</a>}
             </div>
@@ -109,6 +116,7 @@ function Details({ project }) {
       </div>
 
       <Units units={units} />
+      {request.dialog}
 
       {hasMap && (
         <section className="section bg-white">

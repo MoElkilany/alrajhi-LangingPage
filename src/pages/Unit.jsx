@@ -3,9 +3,10 @@ import { motion } from 'framer-motion'
 import NotFound from './NotFound'
 import Gallery from '../components/Gallery'
 import UnitCard from '../components/UnitCard'
+import { useRequest } from '../components/RequestDialog'
 import { Breadcrumb, Cover, EASE, Icon, LoadError, Offer, Reveal, TextBlocks, UnitStatus } from '../components/ui'
 import { useApi } from '../lib/api'
-import { area, isEmpty, keepDashes, price, splitName, textBlocks, usePageTitle } from '../lib/format'
+import { area, hasPrice, isEmpty, keepDashes, meterRange, price, splitName, textBlocks, usePageTitle } from '../lib/format'
 import { whatsappLink } from '../lib/site'
 
 export default function Unit() {
@@ -41,6 +42,10 @@ function Details({ unit }) {
     .sort((a, b) => Math.abs(a.area - unit.area) - Math.abs(b.area - unit.area) || a.price - b.price)
     .slice(0, 3)
 
+  const isPriceHidden = !hasPrice(unit.price)
+  const range = isPriceHidden && meterRange(unit.project_min_meter_price, unit.project_max_meter_price)
+  const request = useRequest({ about: { unit_uuid: unit.uuid }, name: unit.name, project: unit.project_name, isPriceHidden })
+
   const contact = whatsappLink(
     `السلام عليكم، أرغب في الاستفسار عن هذه الوحدة:\nالمشروع: ${unit.project_name}\nالوحدة: ${unit.name}\n${window.location.origin}/units/${unit.uuid}`,
     unit.whatsapp,
@@ -63,7 +68,13 @@ function Details({ unit }) {
           <p className="mt-2 text-lg text-text-muted">{[unit.unit_type, unit.address].filter(Boolean).join('، ')}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className={`text-4xl font-black md:text-5xl ${sold ? 'text-text-muted' : 'text-primary'}`}>{price(unit.price)}</p>
+            {!isPriceHidden && <p className={`text-4xl font-black md:text-5xl ${sold ? 'text-text-muted' : 'text-primary'}`}>{price(unit.price)}</p>}
+            {range && !sold && (
+              <p>
+                <span className="block text-text-muted">سعر المتر في المشروع</span>
+                <span className="text-2xl font-black text-primary md:text-3xl">{range}</span>
+              </p>
+            )}
             <Offer discount={unit.discount} />
           </div>
 
@@ -83,7 +94,10 @@ function Details({ unit }) {
                 <Link to={`/projects/${unit.project_uuid}#units`} className="group mt-2 inline-flex items-center gap-2 font-bold text-accent-dark"><span className="link-line pb-0.5">شاهد وحدات المشروع الأخرى</span><Icon name="arrow_back" /></Link>
               </div>
             ) : (
-              <a href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-accent min-h-14 text-lg"><Icon name="chat" />استفسر على واتساب</a>
+              <>
+                <button type="button" onClick={request.ask} disabled={request.sent} className="btn btn-accent min-h-14 text-lg disabled:cursor-default"><Icon name={request.icon} />{request.label}</button>
+                <a href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-14 text-primary"><Icon name="chat" />استفسر على واتساب</a>
+              </>
             )}
             {unit.brochure && <a href={unit.brochure} target="_blank" rel="noopener noreferrer" className="btn btn-outline text-primary"><Icon name="download" />تحميل البروشور</a>}
           </div>
@@ -158,10 +172,13 @@ function Details({ unit }) {
 
       {!sold && (
         <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-border bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
-          <p className="text-lg leading-tight font-black whitespace-nowrap text-primary">{price(unit.price)}</p>
-          <a href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-accent px-5"><Icon name="chat" />واتساب</a>
+          {isPriceHidden
+            ? <a href={contact} target="_blank" rel="noopener noreferrer" className="btn btn-outline px-5 text-primary"><Icon name="chat" />واتساب</a>
+            : <p className="text-lg leading-tight font-black whitespace-nowrap text-primary">{price(unit.price)}</p>}
+          <button type="button" onClick={request.ask} disabled={request.sent} className="btn btn-accent grow px-5 disabled:cursor-default"><Icon name={request.icon} />{request.label}</button>
         </div>
       )}
+      {request.dialog}
     </div>
   )
 }

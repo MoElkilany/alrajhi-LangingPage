@@ -8,6 +8,13 @@ export const isEmpty = (value) => {
 
 export const number = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })
 export const price = (value) => `${number(value)} ج.م`
+/** Visitors get no unit prices once the dashboard hides them. */
+export const hasPrice = (value) => Number(value) > 0
+/** "من 22,500 إلى 25,000 ج.م". Null when the project has no unit left to price. */
+export const meterRange = (min, max) => {
+  if (!hasPrice(min)) return null
+  return min === max ? `من ${price(min)}` : `من ${number(min)} إلى ${price(max)}`
+}
 export const area = (value) => (Number.isNaN(Number(value)) ? value : `${number(value)} م²`)
 
 /** Arabic counting: "وحدة واحدة", "وحدتان", "5 وحدات", "15 وحدة". */
