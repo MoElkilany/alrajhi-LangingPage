@@ -8,14 +8,15 @@
     "clean": "rm -rf dist",
     "build:htaccess": "cp public/.htaccess dist/.htaccess",
     "build": "npm run clean && vite build && npm run build:htaccess",
-    "deploy:laravel-public-dist": "npm run build && mkdir -p ../public/dist && cp -R dist/. ../public/dist/",
+    "deploy:laravel-public-dist": "npm run build && cp -R dist/. \"${LARAVEL_DIST:-../../alrajhi-Backend/public/dist}/\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

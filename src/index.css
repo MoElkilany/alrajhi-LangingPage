@@ -1,6 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
-
 @import "tailwindcss";
 
 @theme {
@@ -8,75 +5,162 @@
   --color-primary-dark: #0f1f33;
   --color-accent: #c9a227;
   --color-accent-light: #e8c547;
-  --color-accent-dark: #9a7b1f;
-  --color-surface: #fafbfc;
-  --color-surface-dark: #f3f4f6;
+  /* Gold that stays readable as text on white. */
+  --color-accent-dark: #80640f;
+  /* Brighter, for large headings and icons only. */
+  --color-accent-deep: #a37e14;
+  --color-surface: #faf8f4;
+  --color-surface-dark: #f4f1ea;
   --color-text: #1f2937;
-  --color-text-muted: #6b7280;
-  --color-border: #e5e7eb;
-  --font-family-cairo: "Cairo", sans-serif;
+  --color-text-muted: #5a5f69;
+  --color-border: #dfd9cd;
+  --font-cairo: "Cairo", sans-serif;
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
-  font-family: var(--font-family-cairo);
-}
-
-html {
-  scroll-behavior: smooth;
+  font-family: var(--font-cairo);
 }
 
 body {
-  @apply bg-surface text-text antialiased;
+  @apply bg-white text-text antialiased;
 }
 
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-.glass-nav {
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(30, 58, 95, 0.08);
+/* The wrapper takes the size, because Google's own stylesheet fixes the icon at 24px. */
+@layer components {
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 1.25em;
+    line-height: 1;
+    user-select: none;
+  }
 }
 
-.card-hover {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+.icon .material-symbols-outlined {
+  font-size: inherit;
 }
 
-.card-hover:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 25px 50px -12px rgba(30, 58, 95, 0.15);
+/* In a layer, so a utility class on the same element can still adjust any of these. */
+@layer components {
+  /* A colour that sweeps across on hover, along the 45° slope of the logo's letters. */
+  .sweep {
+    clip-path: polygon(0% 0%, 0% 0%, -45% 100%, -45% 100%);
+    transition: clip-path 0.7s var(--ease-brand);
+  }
+
+  .group:hover .sweep,
+  .group:focus-visible .sweep {
+    clip-path: polygon(0% 0%, 145% 0%, 100% 100%, -45% 100%);
+  }
+
+  /* A gold tag with one corner cut at the logo's angle. */
+  .tag {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0.85rem 100%, 0 calc(100% - 0.85rem));
+  }
+
+  /* The gold line drawn under a picture when its card is pointed at. */
+  .draw {
+    @apply h-0.5 origin-right scale-x-0 bg-accent;
+    transition: transform 0.7s var(--ease-brand);
+  }
+
+  .group:hover .draw,
+  .group:focus-visible .draw {
+    transform: scaleX(1);
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .title {
+    @apply text-3xl font-extrabold leading-[1.35] text-balance md:text-[2.75rem] md:leading-[1.3];
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded px-6 py-3 text-base font-bold whitespace-nowrap;
+    transition: transform 0.3s var(--ease-brand), background-color 0.25s, border-color 0.25s, box-shadow 0.3s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-accent {
+    @apply bg-accent text-primary-dark hover:bg-accent-light;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark;
+  }
+
+  .btn-outline {
+    @apply border border-current/25 hover:border-current/60;
+  }
+
+  .field {
+    @apply w-full rounded border border-border bg-white px-4 py-3.5 text-base text-text transition-colors placeholder:text-text-muted hover:border-primary/30 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10;
+  }
+
+  .link-line {
+    background: linear-gradient(currentColor, currentColor) 100% 100% / 0 2px no-repeat;
+    transition: background-size 0.35s var(--ease-brand);
+  }
+
+  .link-line:hover,
+  .group:hover .link-line {
+    background-size: 100% 2px;
+  }
+
+  .skeleton {
+    @apply bg-surface-dark;
+    background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
-  transition: all 0.3s ease;
+dialog::backdrop {
+  background: rgba(15, 31, 51, 0.6);
+  animation: fade 0.3s ease-out;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.3);
+@keyframes fade {
+  from { opacity: 0; }
 }
 
-.btn-accent {
-  background: linear-gradient(135deg, #c9a227 0%, #e8c547 100%);
-  color: #0f1f33;
-  transition: all 0.3s ease;
+@keyframes load-line {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
 }
 
-.btn-accent:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(201, 162, 39, 0.3);
+@keyframes shimmer {
+  from { background-position: -50% 0; }
+  to { background-position: 150% 0; }
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #1e3a5f, #c9a227);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.no-scrollbar {
+  scrollbar-width: none;
 }
 
-.section-pattern {
-  background-image: radial-gradient(circle at 1px 1px, rgba(30, 58, 95, 0.06) 1px, transparent 0);
-  background-size: 28px 28px;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
