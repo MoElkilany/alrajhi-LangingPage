@@ -1,4 +1,5 @@
 import { Icon, LitText, Parallax, Reveal, SectionHead, Wipe } from './ui'
+import Facade from './Facade'
 import { asset } from '../lib/site'
 
 const VALUES = [
@@ -11,10 +12,11 @@ const VALUES = [
 export default function AboutCompany() {
   return (
     <section id="about-company" className="bg-primary-dark text-white">
-      <div className="shell pt-20 md:pt-28">
+      <div className="shell grid items-end gap-x-16 pt-20 md:pt-28 lg:grid-cols-[1fr_30rem]">
         <SectionHead dark title={<>شركة <span className="text-accent-light">الراجحي</span> للمشروعات العمرانية</>}>
           تأسست شركة الراجحي في مصر عام 2009م، ومنذ ذلك الحين نحن رواد في مجال التطوير العقاري بمدينة الشروق
         </SectionHead>
+        <Facade className="mx-auto -mt-2 mb-12 w-full max-w-md text-white/60 lg:mt-0 lg:mb-14 lg:max-w-none" />
       </div>
 
       <Wipe className="mx-auto max-w-[100rem] sm:px-6">

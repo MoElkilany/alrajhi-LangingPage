@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { EASE, Icon, Photo, WIPE, WordsUp, resized, sources } from './ui'
+import { EASE, Icon, Photo, SweepLabel, WIPE, WordsUp, resized, sources } from './ui'
 import { hasPrice, price, splitName } from '../lib/format'
 import { useApi } from '../lib/api'
-import { whatsappLink } from '../lib/site'
 
 const SLIDE_MS = 6500
 
@@ -101,10 +100,10 @@ export default function Hero() {
           رائدون في التطوير العقاري المصري، نصمم مشاريع سكنية وتجارية تجمع بين الابتكار والجودة والإتقان
         </motion.p>
         <motion.div {...rise(0.9)} className="mt-8 flex flex-wrap gap-3">
-          <Link to="/projects" className="btn btn-accent group min-h-14 flex-1 px-4 sm:flex-none sm:px-8">
-            اكتشف مشاريعنا<Icon name="arrow_back" className="transition-transform duration-300 group-hover:-translate-x-1" />
+          <Link to="/projects" className="btn btn-sweep btn-sweep-light flex-auto ps-4 sm:flex-none sm:ps-6">
+            <SweepLabel>اكتشف مشاريعنا</SweepLabel>
           </Link>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-14 flex-1 bg-primary-dark/30 px-4 backdrop-blur-sm sm:flex-none sm:px-8"><Icon name="chat" />تواصل معنا</a>
+          <Link to="/#contact" className="btn btn-outline min-h-14 flex-auto bg-primary-dark/30 px-3 backdrop-blur-sm sm:flex-none sm:px-8"><Icon name="mail" />تواصل معنا</Link>
         </motion.div>
       </motion.div>
 

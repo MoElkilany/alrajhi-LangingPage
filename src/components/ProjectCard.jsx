@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import { Cover, EASE, Icon, Offer, Parallax, Wipe } from './ui'
+import { getFlight, takeOff } from '../lib/flight'
 import { hasPrice, meterRange, plotOf, price, summaryPoints, units } from '../lib/format'
 
 const kind = (project) => (project.project_type === 'commercial' ? 'تجاري' : 'سكني')
@@ -48,15 +50,19 @@ const Discount = ({ project }) => <Offer discount={project.discount} className="
 // The slight resting zoom hides the thin dark frame some uploaded pictures carry.
 const zoom = 'scale-[1.015] transition-transform duration-[1.4s] ease-(--ease-brand) group-hover:scale-[1.045]'
 
+/** True for the card its picture is flying back to: it must already be in place. */
+const useReturning = (uuid) => useState(() => Boolean(getFlight()?.back && getFlight().uuid === uuid))[0]
+
 /** A full-width plate: the picture on one side, its name set large on the other. */
 export function ProjectFeature({ project, flip = false, eager = false }) {
   const { place } = plotOf(project.name)
   const points = summaryPoints(project)
+  const returning = useReturning(project.uuid)
   return (
     <article className="col-span-full">
-      <Link to={`/projects/${project.uuid}`} className="group grid grid-cols-1 items-end gap-x-12 gap-y-6 lg:grid-cols-12">
-        <div className={`relative lg:col-span-8 ${flip ? 'lg:order-2' : ''}`}>
-          <Wipe className="w-full">
+      <Link to={`/projects/${project.uuid}`} onClick={(event) => takeOff(event, project.uuid)} className="group grid grid-cols-1 items-end gap-x-12 gap-y-6 lg:grid-cols-12">
+        <div data-photo={project.uuid} className={`relative lg:col-span-8 ${flip ? 'lg:order-2' : ''}`}>
+          <Wipe still={returning} className="w-full">
             <Discount project={project} />
             <Parallax amount={28} className="aspect-4/3 sm:aspect-16/9 lg:aspect-auto lg:h-[33rem]">
               <Cover src={project.image} alt={project.name} eager={eager} sizes="(min-width: 1024px) 800px, 100vw" className={zoom} />
@@ -81,18 +87,19 @@ export function ProjectFeature({ project, flip = false, eager = false }) {
 
 export function ProjectCard({ project, index = 0, wide = false, className = '' }) {
   const { place } = plotOf(project.name)
+  const returning = useReturning(project.uuid)
   return (
     <motion.article
-      initial={{ opacity: 0, y: 40 }}
+      initial={returning ? false : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.8, delay: index * 0.09, ease: EASE }}
       className={className}
     >
-      <Link to={`/projects/${project.uuid}`} className="group flex h-full flex-col">
+      <Link to={`/projects/${project.uuid}`} onClick={(event) => takeOff(event, project.uuid)} className="group flex h-full flex-col">
         <div className="relative">
           <Discount project={project} />
-          <div className={`overflow-hidden ${wide ? 'aspect-4/3 lg:aspect-auto lg:h-[27rem]' : 'aspect-4/3'}`}>
+          <div data-photo={project.uuid} className={`overflow-hidden ${wide ? 'aspect-4/3 lg:aspect-auto lg:h-[27rem]' : 'aspect-4/3'}`}>
             <Cover src={project.image} alt={project.name} sizes={`(min-width: 1024px) ${wide ? 700 : 400}px, (min-width: 640px) 50vw, 100vw`} className={zoom} />
           </div>
           <span className="draw absolute inset-x-0 -bottom-0.5" />

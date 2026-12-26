@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import FacebookIcon from './FacebookIcon'
 import { Icon } from './ui'
-import { COMPANY, EMAIL, FACEBOOK, NAV_LINKS, PHONE, asset, whatsappLink } from '../lib/site'
+import { COMPANY, EMAIL, FACEBOOK, NAV_LINKS, asset } from '../lib/site'
 
 export default function Footer() {
   return (
@@ -17,8 +17,6 @@ export default function Footer() {
           ))}
         </nav>
         <div className="space-y-1">
-          <a href={`tel:${PHONE}`} className="flex items-center gap-3 py-2 text-white/75 transition-colors hover:text-accent"><Icon name="call" /><span dir="ltr">+20 100 251 0710</span></a>
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-2 text-white/75 transition-colors hover:text-accent"><Icon name="chat" />واتساب</a>
           <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 py-2 text-white/75 transition-colors hover:text-accent"><Icon name="mail" /><span dir="ltr">{EMAIL}</span></a>
           <a href={FACEBOOK} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-2 text-white/75 transition-colors hover:text-accent"><FacebookIcon />فيسبوك</a>
         </div>

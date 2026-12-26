@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProjectGrid, { ProjectGridSkeleton } from './ProjectGrid'
-import { Choices, Icon, LoadError, SectionHead } from './ui'
+import { Choices, LoadError, SectionHead, SweepLabel } from './ui'
 import { useApi } from '../lib/api'
 
 const TABS = [
@@ -32,8 +32,8 @@ export default function ProjectsSection() {
         </AnimatePresence>
 
         <div className="mt-16 text-center">
-          <Link to={listAddress(tab)} className="btn btn-primary group min-h-14 px-8">
-            عرض كل المشاريع<Icon name="arrow_back" className="transition-transform duration-300 group-hover:-translate-x-1" />
+          <Link to={listAddress(tab)} className="btn btn-sweep">
+            <SweepLabel>عرض كل المشاريع</SweepLabel>
           </Link>
         </div>
       </div>

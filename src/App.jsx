@@ -3,6 +3,8 @@ import { Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { MotionConfig, motion } from 'framer-motion'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import Flight from './components/Flight'
+import Towers from './components/Towers'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Project from './pages/Project'
@@ -67,6 +69,8 @@ export default function App() {
         </Routes>
       </motion.main>
       <Footer />
+      <Flight />
+      <Towers />
     </MotionConfig>
   )
 }

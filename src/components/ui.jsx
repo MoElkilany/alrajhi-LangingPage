@@ -12,8 +12,9 @@ export const WIPE = {
   shown: 'polygon(0% 0%, 145% 0%, 100% 100%, -45% 100%)',
 }
 
-export function Wipe({ delay = 0, className = '', children }) {
-  const still = useReducedMotion()
+export function Wipe({ delay = 0, still: placed = false, className = '', children }) {
+  const calm = useReducedMotion()
+  const still = calm || placed
   // The watched box itself is never clipped, or the browser would call it out of sight.
   return (
     <motion.div initial={still ? false : 'hidden'} whileInView="shown" viewport={{ once: true, margin: '-80px' }} className={className}>
@@ -70,6 +71,17 @@ function LitWord({ progress, from, to, children }) {
 
 export function Icon({ name, className = '' }) {
   return <span aria-hidden="true" className={`icon ${className}`}><span className="material-symbols-outlined">{name}</span></span>
+}
+
+/** What a `btn-sweep` button holds: on hover the gold spreads from the icon's square over the whole button. */
+export function SweepLabel({ icon = 'arrow_back', children }) {
+  return (
+    <>
+      <span aria-hidden="true" className="btn-sweep-fill" />
+      <span className="relative">{children}</span>
+      <Icon name={icon} className="btn-sweep-mark" />
+    </>
+  )
 }
 
 /** Rises into place once, the first time it is scrolled to. */

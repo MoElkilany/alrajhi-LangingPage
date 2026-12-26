@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import Facade from './Facade'
 import { EASE, Icon } from './ui'
 import { sendRequest } from '../lib/api'
 
@@ -122,12 +123,13 @@ function RequestDialog({ request, title, name, project, onSent, onClose }) {
 
 function Thanks({ phone, onClose }) {
   return (
-    <div role="status" className="py-6 text-center">
-      <motion.svg viewBox="0 0 80 80" aria-hidden="true" className="mx-auto size-24" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <div role="status" className="py-4 text-center">
+      <Facade className="mx-auto w-full max-w-72 text-primary/65" />
+      <motion.svg viewBox="0 0 80 80" aria-hidden="true" className="mx-auto mt-5 size-14" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <motion.circle cx="40" cy="40" r="36" strokeWidth="3" className="stroke-accent" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, ease: EASE }} />
         <motion.path d="M25 41l10.5 10.5L56 30" strokeWidth="5" className="stroke-primary" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.45, ease: EASE }} />
       </motion.svg>
-      <h2 id="request-title" className="mt-6 text-3xl font-extrabold text-primary">وصلنا طلبك</h2>
+      <h2 id="request-title" className="mt-4 text-3xl font-extrabold text-primary">وصلنا طلبك</h2>
       <p className="mt-2 leading-relaxed text-text-muted">سيتواصل معك فريق المبيعات في أقرب وقت على <bdi dir="ltr" className="font-bold whitespace-nowrap text-primary">{phone}</bdi></p>
       <button type="button" onClick={onClose} className="btn btn-primary mt-8 min-h-14 w-full">تم</button>
     </div>

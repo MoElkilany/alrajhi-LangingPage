@@ -104,6 +104,49 @@ body {
     @apply bg-primary text-white hover:bg-primary-dark;
   }
 
+  /* The app's main button: a gold square around the icon that spreads over the whole button. */
+  .btn-sweep {
+    @apply relative min-h-14 overflow-hidden bg-primary ps-6 pe-17 text-white disabled:cursor-default;
+    transition: transform 0.3s var(--ease-brand), color 0.3s;
+  }
+
+  .btn-sweep-light {
+    @apply bg-white text-primary-dark;
+  }
+
+  .btn-sweep-fill {
+    @apply absolute inset-0 bg-accent;
+    clip-path: inset(5px calc(100% - 3.5rem + 5px) 5px 5px round 3px);
+    transition: clip-path 0.5s var(--ease-brand);
+  }
+
+  .btn-sweep-mark {
+    @apply absolute inset-y-0 end-0 w-14 items-center justify-center text-primary-dark;
+  }
+
+  .btn-sweep:active,
+  .btn-sweep:focus-visible {
+    @apply text-primary-dark;
+  }
+
+  .btn-sweep:active .btn-sweep-fill,
+  .btn-sweep:focus-visible .btn-sweep-fill {
+    clip-path: inset(0 round 3px);
+  }
+
+  /* A finger would leave the button looking pressed after it lifts. */
+  @media (hover: hover) {
+    .btn-sweep:hover:enabled,
+    a.btn-sweep:hover {
+      @apply text-primary-dark;
+    }
+
+    .btn-sweep:hover:enabled .btn-sweep-fill,
+    a.btn-sweep:hover .btn-sweep-fill {
+      clip-path: inset(0 round 3px);
+    }
+  }
+
   .btn-outline {
     @apply border border-current/25 hover:border-current/60;
   }
@@ -127,6 +170,13 @@ body {
     background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
+  }
+}
+
+/* The end of the footer stays above the bar that a phone shows on project and unit pages. */
+@media (width < 64rem) {
+  #root:has(.page-bar) > footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
 }
 

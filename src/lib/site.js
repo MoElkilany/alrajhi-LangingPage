@@ -1,5 +1,3 @@
-export const WHATSAPP = '201002510710'
-export const PHONE = '+201002510710'
 export const EMAIL = 'info@alrajhi-developments.com'
 export const FACEBOOK = 'https://www.facebook.com/p/الراجحى-للمشروعات-العمرانية-100063512006792/'
 export const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.alrajhi.realestate'
@@ -17,6 +15,3 @@ export const NAV_LINKS = [
 ]
 
 export const asset = (file) => import.meta.env.BASE_URL + file
-
-export const whatsappLink = (message, number) =>
-  `https://wa.me/${number || WHATSAPP}${message ? `?text=${encodeURIComponent(message)}` : ''}`
