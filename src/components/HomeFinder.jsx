@@ -23,7 +23,7 @@ export default function HomeFinder() {
             <Link to={addressOf(filters)} className="group relative flex min-h-18 items-center justify-center gap-3 overflow-hidden bg-accent px-6 text-lg font-bold text-primary-dark focus-visible:underline lg:w-72 lg:justify-end lg:ps-26 lg:pe-8 lg:[clip-path:polygon(0_0,calc(100%-6.5rem)_0,100%_100%,0_100%)]">
               <span aria-hidden="true" className="sweep absolute inset-0 bg-primary" />
               <Icon name="search" className="relative text-2xl transition-colors duration-300 group-hover:text-white group-focus-visible:text-white" />
-              <span role="status" className="relative whitespace-nowrap transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">{total === undefined ? 'ابحث' : chosen ? `عرض ${countUnits(total)}` : 'ابحث عن وحدتك'}</span>
+              <span role="status" className="relative whitespace-nowrap transition-colors duration-300 group-hover:text-white group-focus-visible:text-white">{total === undefined ? 'ابحث' : chosen ? `عرض ${countUnits(total)}` : `ابحث في ${countUnits(total)}`}</span>
             </Link>
           ))}
         </UnitFinder>

@@ -17,6 +17,7 @@ export default function ProjectFilters({ filters, update, clear, total, loading 
     search && { key: 'q', label: `"${search}"` },
     type && { key: 'type', label: labelOf(TYPES, type) },
     status && { key: 'status', label: labelOf(STATUSES, status) },
+    // Only the home page's offers tab leads here; the chip is how a visitor leaves it.
     offer && { key: 'offer', label: 'العروض' },
   ].filter((chip) => chip?.label)
   const chosen = active.filter((chip) => chip.key !== 'q').length
@@ -31,13 +32,6 @@ export default function ProjectFilters({ filters, update, clear, total, loading 
             <Choices id="type" label="نوع المشروع" options={TYPES} value={type} onChange={(value) => update({ type: value })} />
             <span className="h-6 w-px bg-border" />
             <Choices id="status" label="حالة المشروع" options={STATUSES} value={status} onChange={(value) => update({ status: value })} />
-            <span className="h-6 w-px bg-border" />
-            <button type="button" role="switch" aria-checked={offer} onClick={() => update({ offer: offer ? '' : '1' })} className="group flex min-h-12 cursor-pointer items-center gap-3 font-medium text-primary">
-              <span className={`flex h-6 w-11 items-center rounded-full p-0.5 transition-colors duration-300 ${offer ? 'justify-end bg-accent' : 'justify-start bg-primary/20 group-hover:bg-primary/35'}`}>
-                <motion.span layout transition={{ duration: 0.35, ease: EASE }} className="size-5 rounded-full bg-white" />
-              </span>
-              العروض فقط
-            </button>
           </div>
 
           <button ref={trigger} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="flex min-h-12 shrink-0 cursor-pointer items-center gap-2 border-s border-border ps-4 font-bold text-primary xl:hidden">
@@ -134,7 +128,6 @@ function Sheet({ filters, update, clear, total, chosen, onClose }) {
         </div>
         <Options title="نوع المشروع" options={TYPES} value={filters.type} onChange={(value) => change({ type: value })} />
         <Options title="حالة المشروع" options={STATUSES} value={filters.status} onChange={(value) => change({ status: value })} />
-        <Options title="العروض" options={[{ value: '', label: 'كل المشاريع' }, { value: '1', label: 'العروض فقط' }]} value={filters.offer ? '1' : ''} onChange={(value) => change({ offer: value })} />
         <div className="mt-8 flex gap-3">
           <button type="button" onClick={onClose} className="btn btn-primary min-h-14 flex-1">{total ? `عرض ${countProjects(total)}` : 'لا توجد نتائج'}</button>
           {chosen > 0 && <button type="button" onClick={clear} className="btn btn-outline min-h-14 text-primary">مسح الكل</button>}

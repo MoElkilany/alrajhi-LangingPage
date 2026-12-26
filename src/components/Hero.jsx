@@ -90,7 +90,7 @@ export default function Hero() {
       <motion.div style={{ y: textY, opacity: textOpacity }} className="shell relative z-10 flex flex-1 flex-col justify-end pt-28 pb-8 lg:justify-center lg:pt-32 lg:pb-0">
         <motion.p {...rise(0.1)} className="flex items-center gap-4 font-bold text-accent-light">
           <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.3, ease: EASE }} className="h-0.5 w-10 origin-right bg-accent" />
-          الراجحي للمشروعات العمرانية
+          الراجحي للمشروعات العمرانية، منذ 2009
         </motion.p>
         <h1 aria-label="نبني مستقبلك على أرض الواقع" className="mt-3 text-[clamp(2.9rem,7.2vw,6.25rem)] leading-[1.22] font-extrabold">
           <WordsUp text="نبني مستقبلك" delay={0.25} />
