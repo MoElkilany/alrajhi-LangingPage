@@ -62,7 +62,7 @@ export default function Hero() {
   const show = (n) => n !== active && setIndex(index + ((n - active + slides.length) % slides.length))
 
   return (
-    <section ref={ref} className="relative flex h-svh max-h-[70rem] min-h-[42rem] flex-col overflow-hidden bg-primary-dark text-white">
+    <section ref={ref} className="relative flex h-[calc(100svh-6.5rem)] max-h-[70rem] min-h-[42rem] flex-col overflow-hidden bg-primary-dark text-white">
       <motion.div style={{ y: imageY }} className="absolute inset-x-0 top-0 isolate h-[60%] lg:h-full">
         <AnimatePresence initial={false}>
           {slide && (

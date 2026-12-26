@@ -29,7 +29,8 @@ const boxOf = (element) => {
 function settledCard(uuid) {
   let last
   return () => {
-    const card = document.querySelector(`[data-photo="${uuid}"]`)
+    // The home page has a second one for the other screen size, which is not displayed.
+    const card = [...document.querySelectorAll(`[data-photo="${uuid}"]`)].find((item) => item.offsetParent)
     if (!card) return null
     const box = boxOf(card)
     const settled = last && box.top === last.top && box.top < window.innerHeight && box.top + box.height > 0

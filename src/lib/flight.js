@@ -31,9 +31,9 @@ function start(uuid, frame, back) {
   set({ uuid, back, src: image.currentSrc, from: { left, top, width, height } })
 }
 
-/** For the click on a project's card. */
-export function takeOff(event, uuid) {
-  if (!isSpecialClick(event)) start(uuid, event.currentTarget.querySelector('[data-photo]'), false)
+/** For the click on a project's card. Give the `frame` when its picture stands outside the link. */
+export function takeOff(event, uuid, frame = event.currentTarget.querySelector('[data-photo]')) {
+  if (!isSpecialClick(event)) start(uuid, frame, false)
 }
 
 // Back from a project to a list: the picture returns to its card. The address has already changed here, the page has not.

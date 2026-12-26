@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { isCalm, isSpecialClick } from '../lib/flight'
 import { NAV_LINKS } from '../lib/site'
 
-const PAGES = { '/': 'الرئيسية', '/projects': 'مشاريعنا' }
+const PAGES = { '/': 'الرئيسية', '/projects': 'مشاريعنا', '/units': 'الوحدات' }
 
 // The middle leads, so the skyline is uneven like the logo.
 const DELAYS = [0.08, 0.03, 0, 0.05, 0.015]
@@ -17,7 +17,7 @@ const LEAVE_MS = (MOVE + 0.08) * 1000
 const wait = (ms) => new Promise((done) => setTimeout(done, ms))
 
 /**
- * Between the home page and the projects, the logo's towers rise over the old page, say where we are going, and leave
+ * Between the home page, the projects and the units, the logo's towers rise over the old page, say where we are going, and leave
  * through the top. Every other move, and Back, stays quick.
  */
 export default function Towers() {

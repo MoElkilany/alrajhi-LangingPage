@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { MotionConfig, motion } from 'framer-motion'
 import Header from './components/Header'
@@ -9,7 +9,9 @@ import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Project from './pages/Project'
 import Unit from './pages/Unit'
+import Units from './pages/Units'
 import NotFound from './pages/NotFound'
+import { countVisit } from './lib/visits'
 
 /** Stays at a section while what is above it is still loading, until the visitor moves or three seconds pass. */
 function holdAt(id) {
@@ -53,6 +55,7 @@ function useScroll() {
 export default function App() {
   const { pathname, key } = useLocation()
   useScroll()
+  useEffect(() => countVisit(pathname), [pathname])
 
   // The first page appears at once; only moves between pages fade ('default' is the router's first entry).
   return (
@@ -64,6 +67,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:uuid" element={<Project />} />
+          <Route path="/units" element={<Units />} />
           <Route path="/units/:uuid" element={<Unit />} />
           <Route path="*" element={<NotFound>تأكد من الرابط، أو ابدأ من صفحة المشاريع.</NotFound>} />
         </Routes>

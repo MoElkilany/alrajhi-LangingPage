@@ -4,7 +4,8 @@ import { motion } from 'framer-motion'
 import { EASE, Icon, Offer, Photo, UnitStatus } from './ui'
 import { area, hasPrice, isEmpty, keepDashes, price } from '../lib/format'
 
-export default function UnitCard({ unit, index = 0 }) {
+/** `project` also says which one it is in, for a list from several. */
+export default function UnitCard({ unit, index = 0, project = false }) {
   const [plan, setPlan] = useState(true)
   const sold = unit.status === 'sold'
   const facts = [
@@ -29,7 +30,8 @@ export default function UnitCard({ unit, index = 0 }) {
         <span className="draw" />
         <div className="flex flex-1 flex-col p-5">
           <div className="flex items-center justify-between gap-3"><UnitStatus status={unit.status} /><Offer discount={unit.discount} /></div>
-          <h3 className={`mt-2 text-xl leading-snug font-bold ${sold ? 'text-text-muted' : 'text-primary'}`}>{keepDashes(unit.name)}</h3>
+          {project && <p className="mt-2 truncate font-bold text-accent-dark">{unit.project_name}</p>}
+          <h3 className={`${project ? 'mt-0.5' : 'mt-2'} text-xl leading-snug font-bold ${sold ? 'text-text-muted' : 'text-primary'}`}>{keepDashes(unit.name)}</h3>
           <p className="mt-1 text-[0.95rem] text-text-muted">{[unit.unit_type, unit.view_direction].filter(Boolean).join('، ')}</p>
           <ul className="mt-4 mb-5 flex flex-wrap gap-x-5 gap-y-1 font-semibold text-text">
             {facts.map((fact) => <li key={fact.label} className="flex items-center gap-1.5"><Icon name={fact.icon} className="text-accent-dark" /><span className="sr-only">{fact.label}</span>{fact.text}</li>)}

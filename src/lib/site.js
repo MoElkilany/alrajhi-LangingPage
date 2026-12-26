@@ -6,6 +6,7 @@ export const COMPANY = 'الراجحي للمشروعات العمرانية'
 
 export const NAV_LINKS = [
   { to: '/projects', label: 'مشاريعنا' },
+  { to: '/units', label: 'الوحدات' },
   { to: '/#services', label: 'خدماتنا' },
   { to: '/#about-company', label: 'من نحن' },
   { to: '/#company', label: 'قيمنا' },

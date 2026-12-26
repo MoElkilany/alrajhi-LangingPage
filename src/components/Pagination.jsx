@@ -2,8 +2,15 @@ import { Link } from 'react-router'
 import { motion } from 'framer-motion'
 import { EASE, Icon } from './ui'
 
+/** Every page while they are few; else the first, the last and those around the current one, with 0 for a gap. */
+function pagesOf(page, last) {
+  if (last <= 7) return Array.from({ length: last }, (_, n) => n + 1)
+  const near = [1, page - 1, page, page + 1, last].filter((n) => n >= 1 && n <= last)
+  return [...new Set(near)].flatMap((n, index, list) => (index && n - list[index - 1] > 1 ? [0, n] : [n]))
+}
+
 /** Real links, so a page can be opened in a new tab and found by search engines. */
-export default function Pagination({ page, last, hrefFor, onMove }) {
+export default function Pagination({ page, last, hrefFor, onMove, label: name = 'صفحات المشاريع' }) {
   if (!last || last < 2) return null
 
   const step = (to, label, icon, before) => {
@@ -15,10 +22,11 @@ export default function Pagination({ page, last, hrefFor, onMove }) {
   }
 
   return (
-    <nav aria-label="صفحات المشاريع" className="mt-20 flex items-center justify-between border-t border-primary/20 pt-6 md:mt-28">
+    <nav aria-label={name} className="mt-20 flex items-center justify-between border-t border-primary/20 pt-6 md:mt-28">
       {step(page - 1, 'الصفحة السابقة', 'arrow_forward', true)}
       <ol className="flex items-center sm:gap-2">
-        {Array.from({ length: last }, (_, n) => n + 1).map((number) => {
+        {pagesOf(page, last).map((number, index) => {
+          if (!number) return <li key={`gap-${index}`} aria-hidden="true" className="px-1 text-text-muted">…</li>
           const current = number === page
           return (
             <li key={number}>

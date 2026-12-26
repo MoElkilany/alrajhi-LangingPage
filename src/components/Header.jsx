@@ -7,6 +7,7 @@ import { COMPANY, EMAIL, FACEBOOK, asset } from '../lib/site'
 
 const LINKS = [
   { to: '/projects', label: 'مشاريعنا' },
+  { to: '/units', label: 'الوحدات' },
   { to: '/#services', label: 'خدماتنا' },
   {
     label: 'الشركة',
@@ -53,7 +54,7 @@ function Towers({ up }) {
   )
 }
 
-const LINK = 'group relative flex h-full cursor-pointer items-center gap-1 px-4 text-lg font-bold text-primary xl:px-6'
+const LINK = 'group relative flex h-full cursor-pointer items-center gap-1 px-3.5 text-lg font-bold text-primary xl:px-6'
 
 /** Opens under the mouse, or by a press for a finger and the keyboard. */
 function Group({ label, links }) {
@@ -112,7 +113,7 @@ export default function Header() {
     }
   }, [open])
 
-  const isActive = (to) => to === '/projects' && /^\/(projects|units)/.test(pathname)
+  const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`)
 
   return (
     <header
