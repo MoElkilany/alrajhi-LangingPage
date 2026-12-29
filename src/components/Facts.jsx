@@ -8,7 +8,6 @@ export function Figures({ label, figures }) {
       <dl className={`shell flex flex-wrap gap-x-10 gap-y-7 py-9 md:py-12 ${figures.length > 3 ? 'md:gap-x-14 lg:justify-between xl:gap-x-8' : 'md:gap-x-24'}`}>
         {figures.map((figure, index) => (
           <Reveal key={figure.label} delay={index * 0.07} className="flex flex-col-reverse justify-end">
-            {figure.share && <span aria-hidden="true" className="mt-2 block h-1 bg-surface-dark"><span style={{ width: `${figure.share}%` }} className="block h-full bg-accent" /></span>}
             <dd className="flex items-baseline gap-2 whitespace-nowrap text-primary-dark">
               <span className="text-4xl leading-tight font-light tabular-nums md:text-[2.75rem]">{figure.text ?? figure.value}</span>
               {figure.unit && <span className="text-lg text-text-muted">{figure.unit}</span>}

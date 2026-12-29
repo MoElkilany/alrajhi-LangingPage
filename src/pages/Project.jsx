@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useParams } from 'react-router'
 import { motion } from 'framer-motion'
 import NotFound from './NotFound'
+import BuildProgress from '../components/BuildProgress'
 import Gallery from '../components/Gallery'
 import { Features, Figures, More } from '../components/Facts'
 import { Extras, Payment } from '../components/Payment'
@@ -41,7 +42,6 @@ function figuresOf(project, units, available, delivery) {
     prices.length ? { label: 'تبدأ الأسعار من', value: number(Math.min(...prices)), unit: 'ج.م' } : meters.length > 0 && { label: 'سعر المتر', value: span(meters), unit: 'ج.م' },
     areas.length > 0 && { label: 'المساحات', value: span(areas), unit: 'م²' },
     units.length > 0 && { label: 'وحدات متاحة', value: available.length, unit: `من ${units.length}` },
-    project.progress > 0 && { label: 'تم تنفيذ', value: project.progress, unit: '%', share: project.progress },
     project.delivery_date ? { label: 'التسليم', text: monthOf(project.delivery_date) } : delivery && { label: 'التسليم خلال', text: delivery },
   ].filter(Boolean)
 }
@@ -89,6 +89,7 @@ function Details({ project }) {
                 <Offer discount={project.discount} />
                 <span className="flex items-center gap-2"><span className={`size-2 rounded-full ${project.status === 1 ? 'bg-emerald-500' : 'bg-accent'}`} />{project.status_name}</span>
               </div>
+              {project.progress > 0 && <BuildProgress percent={project.progress} />}
             </div>
             <div className="hidden gap-3 lg:flex">
               <button type="button" onClick={request.ask} disabled={request.sent} className="btn btn-sweep btn-sweep-light text-lg"><SweepLabel icon={request.icon}>{request.label}</SweepLabel></button>
