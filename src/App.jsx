@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { MotionConfig, motion } from 'framer-motion'
 import Header from './components/Header'
@@ -12,6 +12,9 @@ import Unit from './pages/Unit'
 import Units from './pages/Units'
 import NotFound from './pages/NotFound'
 import { countVisit } from './lib/visits'
+
+// Only the screens of the company's lobby download this.
+const Display = lazy(() => import('./pages/Display'))
 
 /** Stays at a section while what is above it is still loading, until the visitor moves or three seconds pass. */
 function holdAt(id) {
@@ -53,6 +56,15 @@ function useScroll() {
 }
 
 export default function App() {
+  return (
+    <Routes>
+      <Route path="/display/:uuid?" element={<Suspense fallback={<div className="h-dvh bg-primary-dark" />}><Display /></Suspense>} />
+      <Route path="*" element={<Site />} />
+    </Routes>
+  )
+}
+
+function Site() {
   const { pathname, key } = useLocation()
   useScroll()
   useEffect(() => countVisit(pathname), [pathname])
